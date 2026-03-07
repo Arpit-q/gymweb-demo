@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Deep Olive, Bronze & Cream Palette */
+  --background: oklch(0.25 0.03 120);
+  --foreground: oklch(0.95 0.02 90);
+  --card: oklch(0.30 0.035 120);
+  --card-foreground: oklch(0.95 0.02 90);
+  --popover: oklch(0.30 0.035 120);
+  --popover-foreground: oklch(0.95 0.02 90);
+  --primary: oklch(0.92 0.03 85);
+  --primary-foreground: oklch(0.25 0.03 120);
+  --secondary: oklch(0.35 0.04 120);
+  --secondary-foreground: oklch(0.92 0.03 85);
+  --muted: oklch(0.35 0.04 120);
+  --muted-foreground: oklch(0.70 0.02 90);
+  --accent: oklch(0.65 0.10 55);
+  --accent-foreground: oklch(0.20 0.03 120);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.95 0.02 90);
+  --border: oklch(0.40 0.04 120);
+  --input: oklch(0.32 0.035 120);
+  --ring: oklch(0.65 0.10 55);
+  --chart-1: oklch(0.65 0.10 55);
+  --chart-2: oklch(0.55 0.08 120);
+  --chart-3: oklch(0.45 0.05 120);
+  --chart-4: oklch(0.75 0.08 55);
+  --chart-5: oklch(0.85 0.05 85);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.22 0.025 120);
+  --sidebar-foreground: oklch(0.95 0.02 90);
+  --sidebar-primary: oklch(0.65 0.10 55);
+  --sidebar-primary-foreground: oklch(0.20 0.03 120);
+  --sidebar-accent: oklch(0.35 0.04 120);
+  --sidebar-accent-foreground: oklch(0.95 0.02 90);
+  --sidebar-border: oklch(0.40 0.04 120);
+  --sidebar-ring: oklch(0.65 0.10 55);
+  
+  /* Brand colors */
+  --bronze: oklch(0.65 0.10 55);
+  --bronze-light: oklch(0.75 0.08 55);
+  --olive: oklch(0.35 0.04 120);
+  --olive-deep: oklch(0.25 0.03 120);
+  --cream: oklch(0.95 0.02 90);
+  --cream-dark: oklch(0.88 0.025 85);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading), sans-serif;
+    font-weight: 400;
+  }
+  
+  .font-body {
+    font-family: var(--font-body), sans-serif;
+  }
+}
+
+/* Custom Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s ease-out forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
